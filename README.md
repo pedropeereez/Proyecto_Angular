@@ -63,7 +63,7 @@ Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real
     *   `DatePipe`: usado en `FooterComponent` para formatear el año dinámicamente (`{{ currentDate | date:'yyyy' }}`).
     *   `UpperCasePipe`: usado en `ProjectCardComponent` para formatear las URLs de los proyectos en mayúsculas.
 
-### Tipado Estricto (Sin `any`)
+### Tipado Estricto Sin `any`
 *   Interfaz `Project` definida en `src/app/models/project.interface.ts`.
 *   Tanto `DataService` como los componentes usan este tipo explícito.
 
@@ -82,3 +82,4 @@ Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real
     ```bash
     ng build
     ```
+
