@@ -1,12 +1,12 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, UpperCasePipe } from '@angular/common';
 import { Project } from '../../models/project.interface';
 
 @Component({
   selector: 'app-project-card',
   standalone: true,
-  imports: [RouterLink, CommonModule],
+  imports: [RouterLink, CommonModule, UpperCasePipe],
   template: `
     <article class="resultado" (click)="onCardClick()">
       <div class="resultado-contenido">
@@ -18,7 +18,7 @@ import { Project } from '../../models/project.interface';
             <a [routerLink]="project.link">{{ project.title }}</a>
           </ng-template>
         </h2>
-        <div class="resultado-url">{{ project.url }}</div>
+        <div class="resultado-url">{{ project.url | uppercase }}</div>
         <p class="resultado-descripcion">{{ project.description }}</p>
       </div>
       <div class="resultado-foto">

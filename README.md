@@ -2,46 +2,70 @@
 
 Este proyecto consiste en la transformación de un portfolio web estático (originalmente en Bootstrap) a una **Single Page Application (SPA)** robusta utilizando **Angular**. El desarrollo se enfoca en la componentización, el tipado estricto con TypeScript y la persistencia de datos.
 
-## 1. Estructura y Componentización
+## 1. Estructura de Componentes y Rutas
 
 La aplicación sigue una arquitectura modular basada en componentes reutilizables, ubicados en `src/app/components/`:
 
 *   **Vistas Principales:**
-    *   `HomeComponent`: Página de inicio con presentación y biografía.
-    *   `AboutComponent`: Sección "Sobre Mí" con detalles personales.
-    *   `PortfolioComponent`: Galería de proyectos.
-    *   `ContactComponent`: Formulario de contacto con validaciones reactivas y reproductor de video.
+    *   `HomeComponent`: Página de inicio con presentación personal, imagen y breve biografía.
+    *   `AboutComponent`: Sección "Sobre Mí" con detalles personales y descarga de CV.
+    *   `PortfolioComponent`: Galería/lista de proyectos con imagen, descripción y enlaces.
+    *   `ContactComponent`: Formulario de contacto funcional con validaciones reactivas y reproductor de video.
 *   **Componentes Estructurales (Layout):**
-    *   `NavbarComponent`: Barra de navegación responsive con control de tema (Dark/Light).
-    *   `FooterComponent`: Pie de página común a toda la aplicación.
+    *   `NavbarComponent`: Barra de navegación responsive con control de tema (Dark/Light) usando `StorageService`.
+    *   `FooterComponent`: Pie de página con año dinámico usando `DatePipe`.
 *   **Componentes Reutilizables:**
     *   `ProjectCardComponent`: Tarjeta individual para mostrar proyectos. Recibe datos vía `@Input()` y emite eventos vía `@Output()`.
 
-### Enrutamiento
+### Enrutamiento (Routing)
 Se ha configurado el `app.routes.ts` para gestionar la navegación mediante `routerLink` y `<router-outlet>`, permitiendo el cambio de vistas sin recargar la página (SPA).
 
-## 2. Integración de Almacenamiento Web
+Rutas configuradas:
+| Ruta | Componente |
+|---|---|
+| `/` | `HomeComponent` |
+| `/about` | `AboutComponent` |
+| `/portfolio` | `PortfolioComponent` |
+| `/contact` | `ContactComponent` |
+| `**` | Redirección a `/` |
 
-Se ha implementado un servicio dedicado, `StorageService`, para gestionar la persistencia de datos del usuario.
+## 2. Personalización de Bootstrap
 
-*   **Funcionalidad:** Guarda la preferencia del tema visual (Claro/Oscuro).
-*   **API utilizada:** `localStorage`.
-*   **Seguridad y Robustez:**
-    *   Se encapsulan las llamadas a `localStorage` dentro de bloques `try-catch`.
-    *   Esto evita que la aplicación falle si el usuario tiene bloqueadas las cookies o si se excede la cuota de almacenamiento.
+Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real de las variables del framework antes de su compilación.
 
-## 3. Decisiones de Diseño en TypeScript
+*   **Archivo:** `src/styles.scss`
+*   **Variables personalizadas:**
+    *   `$primary`: `#1a73e8` (azul corporativo)
+    *   `$secondary`: `#34A853` (verde)
+    *   `$danger`, `$warning`, `$info`: colores coherentes con el branding
+    *   `$font-family-sans-serif`: Roboto como tipografía base
+    *   `$border-radius`: `8px`, `4px`, `12px` para variantes
+*   **Importación SCSS:** `@import 'bootstrap/scss/bootstrap';` — importa el código fuente SCSS completo, aplicando las variables personalizadas.
+*   **Componente Bootstrap utilizado:** Modal en `HomeComponent` (audio modal al cargar la página).
 
-El código ha sido refactorizado para adherirse a prácticas estrictas de TypeScript, mejorando la mantenibilidad y reduciendo errores.
+## 3. Uso de Servicios y Formularios
 
-*   **Tipado Estricto (Sin `any`):**
-    *   Se ha creado la interfaz `Project` (`src/app/models/project.interface.ts`) para definir la estructura de los datos de los proyectos.
-    *   Tanto `DataService` como los componentes utilizan este tipo explícito en lugar de `any`.
+### Servicios y Data Binding
+*   **`DataService`** (`src/app/services/data.service.ts`): Contiene los datos de los proyectos del portfolio con tipado `Project[]`.
+*   **`StorageService`** (`src/app/services/storage.service.ts`): Gestiona `localStorage` con `try-catch` robusto para la preferencia del tema visual.
 *   **Comunicación entre Componentes:**
-    *   **@Input()**: `PortfolioComponent` (Padre) pasa el objeto `Project` a `ProjectCardComponent` (Hijo).
-    *   **@Output()**: `ProjectCardComponent` notifica al padre cuando el usuario interactúa con una tarjeta mediante `EventEmitter`.
-*   **Formularios Reactivos:**
-    *   Se utiliza `ReactiveFormsModule` en `ContactComponent` para validaciones robustas y escalables (campos obligatorios, formato de email), manteniendo la lógica separada de la plantilla.
+    *   `@Input()`: `PortfolioComponent` (Padre) → `ProjectCardComponent` (Hijo) — pasa objeto `Project`.
+    *   `@Output()`: `ProjectCardComponent` → `PortfolioComponent` — emite evento al seleccionar una tarjeta.
+
+### Formularios Reactivos
+*   **`ContactComponent`** utiliza `ReactiveFormsModule` con `FormBuilder` y `Validators`.
+*   **Validaciones:** campos obligatorios, formato de email válido, longitud mínima.
+*   **Feedback visual:** mensajes de error condicionales y mensaje de éxito tras envío.
+
+### Directivas y Pipes
+*   **Directivas estructurales:** `@for` (iteración de proyectos en portfolio), `@if` (validaciones condicionales en formularios, mensaje de éxito), `*ngIf` (en `ProjectCardComponent` para enlaces internos/externos).
+*   **Pipes:**
+    *   `DatePipe`: usado en `FooterComponent` para formatear el año dinámicamente (`{{ currentDate | date:'yyyy' }}`).
+    *   `UpperCasePipe`: usado en `ProjectCardComponent` para formatear las URLs de los proyectos en mayúsculas.
+
+### Tipado Estricto (Sin `any`)
+*   Interfaz `Project` definida en `src/app/models/project.interface.ts`.
+*   Tanto `DataService` como los componentes usan este tipo explícito.
 
 ## 4. Instalación y Despliegue
 
