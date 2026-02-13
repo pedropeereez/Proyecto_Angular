@@ -4,6 +4,8 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { NavbarComponent } from '../navbar/navbar';
 import { FooterComponent } from '../footer/footer';
 
+import { LanguageService } from '../../services/language.service';
+
 @Component({
   selector: 'app-contact',
   imports: [RouterLink, ReactiveFormsModule, NavbarComponent, FooterComponent],
@@ -14,7 +16,10 @@ export class ContactComponent {
   contactForm: FormGroup;
   showSuccess = false;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    public langService: LanguageService
+  ) {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],

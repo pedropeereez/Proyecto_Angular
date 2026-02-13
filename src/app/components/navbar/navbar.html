@@ -15,6 +15,9 @@
     </div>
 
     <div class="iconos-derecha">
+      <button class="apps" aria-hidden="true" (click)="toggleLanguage()" title="Cambiar Idioma">
+        🌐 {{ langService.lang().toUpperCase() }}
+      </button>
       <button class="apps" aria-hidden="true" (click)="toggleTheme()" title="Cambiar Tema (Storage Demo)">
         {{ isDarkMode ? '☀' : '☾' }}
       </button>
@@ -24,9 +27,9 @@
 </header>
 
 <nav class="subnavegacion">
-  <a routerLink="/about" routerLinkActive="active">Sobre Mí</a>
-  <a routerLink="/portfolio" routerLinkActive="active">Proyectos</a>
-  <a routerLink="/contact" routerLinkActive="active">Formulario de Contacto</a>
+  <a routerLink="/about" routerLinkActive="active">{{ translate('nav.about') }}</a>
+  <a routerLink="/portfolio" routerLinkActive="active">{{ translate('nav.portfolio') }}</a>
+  <a routerLink="/contact" routerLinkActive="active">{{ translate('nav.contact') }}</a>
   <a href="https://www.linkedin.com/in/pedro-perez-6b1744349" target="_blank">LinkedIn</a>
   <a href="https://github.com/pedropeereez" target="_blank">GitHub</a>
 </nav>

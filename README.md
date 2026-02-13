@@ -10,9 +10,9 @@ La aplicación sigue una arquitectura modular basada en componentes reutilizable
     *   `HomeComponent`: Página de inicio con presentación personal, imagen y breve biografía.
     *   `AboutComponent`: Sección "Sobre Mí" con detalles personales y descarga de CV.
     *   `PortfolioComponent`: Galería/lista de proyectos con imagen, descripción y enlaces.
-    *   `ContactComponent`: Formulario de contacto funcional con validaciones reactivas y reproductor de video.
+    *   `ContactComponent`: Formulario de contacto funcional con validaciones reactivas y video de presentación embebido desde YouTube.
 *   **Componentes Estructurales (Layout):**
-    *   `NavbarComponent`: Barra de navegación responsive con control de tema (Dark/Light) usando `StorageService`.
+    *   `NavbarComponent`: Barra de navegación responsive con control de tema (Dark/Light) y cambio de idioma (ES/EN) usando `StorageService` y `LanguageService`.
     *   `FooterComponent`: Pie de página con año dinámico usando `DatePipe`.
 *   **Componentes Reutilizables:**
     *   `ProjectCardComponent`: Tarjeta individual para mostrar proyectos. Recibe datos vía `@Input()` y emite eventos vía `@Output()`.
@@ -40,14 +40,16 @@ Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real
     *   `$danger`, `$warning`, `$info`: colores coherentes con el branding
     *   `$font-family-sans-serif`: Roboto como tipografía base
     *   `$border-radius`: `8px`, `4px`, `12px` para variantes
-*   **Importación SCSS:** `@import 'bootstrap/scss/bootstrap';` — importa el código fuente SCSS completo, aplicando las variables personalizadas.
-*   **Componente Bootstrap utilizado:** Modal en `HomeComponent` (audio modal al cargar la página).
+* **Importación SCSS:** `@import 'bootstrap/scss/bootstrap';` — importa el código fuente SCSS completo, aplicando las variables personalizadas.
+* **Tema oscuro (Dark Mode):** Estilos completos definidos en `styles.scss` bajo `body.dark-mode`, incluyendo variables CSS, fondos, textos, formularios, tarjetas y navbar.
+* **Componente Bootstrap utilizado:** Modal en `HomeComponent` (audio modal al cargar la página).
 
 ## 3. Uso de Servicios y Formularios
 
 ### Servicios y Data Binding
 *   **`DataService`** (`src/app/services/data.service.ts`): Contiene los datos de los proyectos del portfolio con tipado `Project[]`.
-*   **`StorageService`** (`src/app/services/storage.service.ts`): Gestiona `localStorage` con `try-catch` robusto para la preferencia del tema visual.
+*   **`StorageService`** (`src/app/services/storage.service.ts`): Gestiona `localStorage` con `try-catch` robusto para las preferencias de tema e idioma.
+*   **`LanguageService`** (`src/app/services/language.service.ts`): Servicio centralizado para la gestión de idiomas (Español/Inglés) y traducciones de la interfaz.
 *   **Comunicación entre Componentes:**
     *   `@Input()`: `PortfolioComponent` (Padre) → `ProjectCardComponent` (Hijo) — pasa objeto `Project`.
     *   `@Output()`: `ProjectCardComponent` → `PortfolioComponent` — emite evento al seleccionar una tarjeta.
@@ -63,7 +65,7 @@ Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real
     *   `DatePipe`: usado en `FooterComponent` para formatear el año dinámicamente (`{{ currentDate | date:'yyyy' }}`).
     *   `UpperCasePipe`: usado en `ProjectCardComponent` para formatear las URLs de los proyectos en mayúsculas.
 
-### Tipado Estricto Sin `any`
+### Tipado Estricto
 *   Interfaz `Project` definida en `src/app/models/project.interface.ts`.
 *   Tanto `DataService` como los componentes usan este tipo explícito.
 
@@ -82,4 +84,3 @@ Bootstrap se ha integrado a nivel de **SCSS**, permitiendo personalización real
     ```bash
     ng build
     ```
-

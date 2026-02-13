@@ -4,42 +4,42 @@
   <main class="contenido">
     <article class="resultado">
       <div class="resultado-contenido">
-        <h2 class="resultado-titulo"><a routerLink="/contact">Formulario de Contacto</a></h2>
+        <h2 class="resultado-titulo"><a routerLink="/contact">{{ langService.translate('contact.title') }}</a></h2>
         <div class="resultado-url">https://www.pedroperez.dev › contacto</div>
-        <p class="resultado-descripcion">Rellena el formulario y te contestaré en menos de 48 horas. También puedes contactarme por LinkedIn.</p>
+        <p class="resultado-descripcion">{{ langService.translate('contact.description') || 'Rellena el formulario...' }}</p>
 
         <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="formulario-contacto">
-          <label for="name">Nombre</label>
-          <input id="name" formControlName="name" class="entrada" placeholder="Tu nombre">
+          <label for="name">{{ langService.translate('contact.name') }}</label>
+          <input id="name" formControlName="name" class="entrada" [placeholder]="langService.translate('contact.name')">
           @if (contactForm.get('name')?.invalid && (contactForm.get('name')?.dirty || contactForm.get('name')?.touched)) {
             <small class="form-error" style="color:#d32f2f;font-size:12px;">
-              El nombre es obligatorio (mín. 2 caracteres).
+              {{ langService.translate('contact.errors.name') || 'El nombre es obligatorio.' }}
             </small>
           }
 
-          <label for="email">Email</label>
+          <label for="email">{{ langService.translate('contact.email') }}</label>
           <input id="email" formControlName="email" class="entrada" placeholder="tu@correo.com" type="email">
           @if (contactForm.get('email')?.invalid && (contactForm.get('email')?.dirty || contactForm.get('email')?.touched)) {
             <small class="form-error" style="color:#d32f2f;font-size:12px;">
-              Email inválido.
+              {{ langService.translate('contact.errors.email') || 'Email inválido.' }}
             </small>
           }
 
-          <label for="message">Mensaje</label>
-          <textarea id="message" formControlName="message" class="area-texto" placeholder="Escribe tu mensaje aquí..."></textarea>
+          <label for="message">{{ langService.translate('contact.message') }}</label>
+          <textarea id="message" formControlName="message" class="area-texto" [placeholder]="langService.translate('contact.message')"></textarea>
           @if (contactForm.get('message')?.invalid && (contactForm.get('message')?.dirty || contactForm.get('message')?.touched)) {
             <small class="form-error" style="color:#d32f2f;font-size:12px;">
-              El mensaje es obligatorio (mín. 10 caracteres).
+              {{ langService.translate('contact.errors.message') || 'El mensaje es obligatorio.' }}
             </small>
           }
 
           <div style="margin-top:8px">
-            <button type="submit" class="btn-enviar" [disabled]="contactForm.invalid">Enviar</button>
+            <button type="submit" class="btn-enviar" [disabled]="contactForm.invalid">{{ langService.translate('contact.send') }}</button>
           </div>
 
           @if (showSuccess) {
             <div id="successMessage" style="margin-top:8px;padding:10px;background:#4caf50;color:white;border-radius:4px;font-size:14px;">
-              Mensaje enviado correctamente. Nos pondremos en contacto pronto.
+              {{ langService.translate('contact.success') }}
             </div>
           }
 

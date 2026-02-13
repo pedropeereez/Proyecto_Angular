@@ -607,3 +607,144 @@ header nav a:first-child::after {
   background-color: #ccc;
   cursor: not-allowed;
 }
+
+/* ===== Dark Mode ===== */
+body.dark-mode {
+  --bg: #1e1e1e;
+  --text: #e0e0e0;
+  --muted: #9aa0a6;
+  --link-blue: #8ab4f8;
+  --link-hover: #aecbfa;
+  --url-green: #81c995;
+  --divider: #3c4043;
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark-mode header {
+  border-bottom-color: var(--divider);
+}
+
+body.dark-mode header nav a {
+  color: var(--text);
+}
+
+body.dark-mode header nav a:first-child::after {
+  background: var(--text);
+}
+
+body.dark-mode .barra-decorativa {
+  background: var(--bg);
+}
+
+body.dark-mode .barra-decorativa li.active {
+  color: var(--text);
+}
+
+body.dark-mode .barra-decorativa li.active::after {
+  background: var(--text);
+}
+
+body.dark-mode .perfil .bio {
+  color: #9aa0a6;
+}
+
+body.dark-mode .secciones .subtexto {
+  color: #9aa0a6;
+}
+
+body.dark-mode .secciones li {
+  border-bottom-color: var(--divider);
+}
+
+body.dark-mode .flecha {
+  color: #5f6368;
+}
+
+body.dark-mode .foto-mia {
+  border-color: #e0e0e0;
+}
+
+/* Navbar / search box */
+body.dark-mode .sobremi-page .caja-busqueda {
+  background: #303134;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .sobremi-page .caja-busqueda input {
+  background: transparent;
+  color: var(--text);
+}
+
+body.dark-mode .sobremi-page .subnavegacion a {
+  color: var(--text);
+}
+
+body.dark-mode .sobremi-page .subnavegacion::after {
+  background: var(--divider);
+}
+
+body.dark-mode .sobremi-page .subnavegacion a.active::after {
+  background: var(--text);
+}
+
+/* Contact form */
+body.dark-mode .formulario-contacto {
+  background: #2a2a2a;
+  border-color: var(--divider);
+}
+
+body.dark-mode .formulario-contacto label {
+  color: var(--text);
+}
+
+body.dark-mode .entrada,
+body.dark-mode .area-texto {
+  background: #303134;
+  border-color: #5f6368;
+  color: var(--text);
+}
+
+body.dark-mode .entrada:focus,
+body.dark-mode .area-texto:focus {
+  border-color: #8ab4f8;
+  box-shadow: 0 0 0 3px rgba(138, 180, 248, 0.15);
+}
+
+/* Buttons */
+body.dark-mode .btn-enviar {
+  background-color: #8ab4f8;
+  color: #1e1e1e;
+}
+
+body.dark-mode .btn-enviar:hover {
+  background-color: #aecbfa;
+}
+
+/* Avatar */
+body.dark-mode .avatar {
+  background: #c5221f;
+}
+
+/* Apps/theme button */
+body.dark-mode .apps {
+  color: var(--text);
+}
+
+/* Video */
+body.dark-mode .responsive-video {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Bootstrap overrides for dark mode */
+body.dark-mode .card {
+  background-color: #2a2a2a;
+  border-color: var(--divider);
+  color: var(--text);
+}
+
+body.dark-mode .card-title,
+body.dark-mode .card-text {
+  color: var(--text);
+}

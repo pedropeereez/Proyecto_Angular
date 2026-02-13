@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { StorageService } from '../../services/storage.service';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,7 +12,10 @@ import { StorageService } from '../../services/storage.service';
 export class NavbarComponent implements OnInit {
   isDarkMode = false;
 
-  constructor(private storageService: StorageService) {}
+  constructor(
+    private storageService: StorageService,
+    public langService: LanguageService
+  ) {}
 
   ngOnInit() {
     const savedTheme = this.storageService.getItem<string>('theme');
@@ -30,5 +34,13 @@ export class NavbarComponent implements OnInit {
       document.body.classList.remove('dark-mode');
       this.storageService.setItem('theme', 'light');
     }
+  }
+
+  toggleLanguage() {
+    this.langService.toggleLanguage();
+  }
+
+  translate(key: string): string {
+    return this.langService.translate(key);
   }
 }

@@ -20,11 +20,11 @@
   <header>
     <div class="logo"><a routerLink="/" aria-label="Ir al inicio"><span>P</span><span>e</span><span>d</span><span>r</span><span>o</span><span>P</span></a></div>
     <nav>
-      <a routerLink="/about">Sobre mí</a>
-      <a routerLink="/portfolio">Proyectos</a>
-      <a routerLink="/contact">Formulario de Contacto</a>
-      <a routerLink="/linkedlin">LinkedIn</a>
-      <a routerLink="/github">GitHub</a>
+      <a routerLink="/about">{{ translate('nav.about') }}</a>
+      <a routerLink="/portfolio">{{ translate('nav.portfolio') }}</a>
+      <a routerLink="/contact">{{ translate('nav.contact') }}</a>
+      <a href="https://www.linkedin.com/in/pedro-perez-6b1744349" target="_blank">LinkedIn</a>
+      <a href="https://github.com/pedropeereez" target="_blank">GitHub</a>
     </nav>
   </header>
 
@@ -33,14 +33,14 @@
       <div class="fila">
         <div class="col-principal">
           <div class="perfil">
-            <h1 class="titulo-busqueda"><a routerLink="/about">Pedro Pérez Fernández</a></h1>
-            <p class="bio">Mi portfolio</p>
+            <h1 class="titulo-busqueda"><a routerLink="/about">{{ translate('home.title') }}</a></h1>
+            <p class="bio">{{ translate('home.bio') }}</p>
           </div>
 
           <ul class="secciones">
-            <li><a routerLink="/about"><div class="izquierda"><span class="etiqueta">Sobre Mí</span><span class="subtexto">Soy estudiante de Desarrollo de Aplicaciones Web en MEDAC DAVANTE Sevilla Este...</span></div><span class="flecha">›</span></a></li>
-            <li><a routerLink="/portfolio"><div class="izquierda"><span class="etiqueta">Proyectos</span><span class="subtexto">Proyecto 1 — Classic XI</span></div><span class="flecha">›</span></a></li>
-            <li><a routerLink="/contact"><div class="izquierda"><span class="etiqueta">Formulario de Contacto</span><span class="subtexto">Rellena el formulario y te contestaré en menos de 48 horas.</span></div><span class="flecha">›</span></a></li>
+            <li><a routerLink="/about"><div class="izquierda"><span class="etiqueta">{{ translate('home.sections.about') }}</span><span class="subtexto">{{ translate('home.sections.aboutSub') }}</span></div><span class="flecha">›</span></a></li>
+            <li><a routerLink="/portfolio"><div class="izquierda"><span class="etiqueta">{{ translate('home.sections.projects') }}</span><span class="subtexto">{{ translate('home.sections.projectsSub') }}</span></div><span class="flecha">›</span></a></li>
+            <li><a routerLink="/contact"><div class="izquierda"><span class="etiqueta">{{ translate('home.sections.contact') }}</span><span class="subtexto">{{ translate('home.sections.contactSub') }}</span></div><span class="flecha">›</span></a></li>
             <li><a href="https://www.linkedin.com/in/pedro-perez-6b1744349" target="_blank"><div class="izquierda"><span class="etiqueta">LinkedIn</span><span class="subtexto">www.linkedin.com/in/pedro-perez-6b1744349</span></div><span class="flecha">›</span></a></li>
             <li><a href="https://github.com/pedropeereez" target="_blank"><div class="izquierda"><span class="etiqueta">GitHub</span><span class="subtexto">github.com/pedropeereez</span></div><span class="flecha">›</span></a></li>
           </ul>
@@ -49,5 +49,5 @@
       </div>
     </div>
   </main>
-  <footer class="pie">© 2025 Pedro Pérez Fernández. Todos los derechos reservados.</footer>
+  <app-footer></app-footer>
 </div>

@@ -4,18 +4,18 @@
   <main class="contenido">
     <article class="resultado">
       <div class="resultado-contenido">
-        <h2 class="resultado-titulo"><a routerLink="/about">Pedro Pérez Fernández</a></h2>
+        <h2 class="resultado-titulo"><a routerLink="/about">{{ translate('home.title') }}</a></h2>
         <div class="resultado-url">https://www.pedroperez.dev › sobre-mi</div>
-        <p class="resultado-descripcion">Soy estudiante de Desarrollo de Aplicaciones Web en MEDAC DAVANTE Sevilla Este. Actualmente en 2º curso; me apasiona el desarrollo web, la programación y aprender continuamente.</p>
+        <p class="resultado-descripcion">{{ translate('home.sections.aboutSub') }}</p>
       </div>
       <div class="resultado-foto"><img src="imagenes/fotomia.png" alt="Foto"></div>
     </article>
 
     <article class="resultado">
       <div class="resultado-contenido">
-        <h2 class="resultado-titulo"><a href="Curriculum.pdf" download="Curriculum-Pedro-Perez.pdf" aria-label="Descargar Curriculum">Currículum Vitae — Descargar</a></h2>
+        <h2 class="resultado-titulo"><a href="/Curriculum.pdf" download="Curriculum-Pedro-Perez.pdf" aria-label="Descargar Curriculum">{{ translate('about.cvTitle') || 'Currículum Vitae — Descargar' }}</a></h2>
         <div class="resultado-url">Curriculum.pdf</div>
-        <p class="resultado-descripcion">Descarga mi currículum en PDF con formación, experiencia y contactos.</p>
+        <p class="resultado-descripcion">{{ translate('about.cvDesc') || 'Descarga mi currículum en PDF...' }}</p>
       </div>
       <div class="resultado-foto">
         <img src="imagenes/ejemploCurriculum.jpg" alt="Ejemplo del Curriculum" loading="lazy">
