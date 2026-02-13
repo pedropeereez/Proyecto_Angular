@@ -1,0 +1,32 @@
+<header class="cabecera-sitio">
+  <div class="cabecera-interior">
+    <div class="logo">
+      <a routerLink="/" aria-label="Ir al inicio"><span>P</span><span>e</span><span>d</span><span>r</span><span>o</span><span>P</span></a>
+    </div>
+
+    <div class="busqueda-contenedor">
+      <div class="caja-busqueda" role="search">
+        <input type="search" placeholder="Buscar en PedroP" aria-label="Buscar">
+        <div class="busqueda-derecha">
+          <button class="mic" aria-hidden="true"></button>
+          <button class="lens" aria-hidden="true"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="iconos-derecha">
+      <button class="apps" aria-hidden="true" (click)="toggleTheme()" title="Cambiar Tema (Storage Demo)">
+        {{ isDarkMode ? '☀' : '☾' }}
+      </button>
+      <div class="avatar">P</div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnavegacion">
+  <a routerLink="/about" routerLinkActive="active">Sobre Mí</a>
+  <a routerLink="/portfolio" routerLinkActive="active">Proyectos</a>
+  <a routerLink="/contact" routerLinkActive="active">Formulario de Contacto</a>
+  <a href="https://www.linkedin.com/in/pedro-perez-6b1744349" target="_blank">LinkedIn</a>
+  <a href="https://github.com/pedropeereez" target="_blank">GitHub</a>
+</nav>

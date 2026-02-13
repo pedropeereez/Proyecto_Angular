@@ -1,0 +1,35 @@
+
+# Angular
+.angular/
+.cache/
+dist/
+tmp/
+out-tsc/
+bazel-out/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Editor
+.editorconfig
+
+# Large Media Files (ignored to prevent git push errors)
+*.mp4
+*.webm
+*.ogv
